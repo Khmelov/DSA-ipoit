@@ -19,6 +19,7 @@ public class C_HeapMax {
         }
         heap[i] = x;
       } else if (size > 0) {
+        System.out.println(heap[0]);
         if (best == null || heap[0] > best) best = heap[0];
         long x = heap[--size];
         int i = 0;
@@ -36,6 +37,6 @@ public class C_HeapMax {
   }
 
   public static void main(String[] args) {
-    System.out.println(new C_HeapMax().findMaxValue(System.in));
+    new C_HeapMax().findMaxValue(System.in);
   }
 }

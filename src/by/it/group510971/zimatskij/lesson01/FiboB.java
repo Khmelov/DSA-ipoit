@@ -23,12 +23,11 @@ public class FiboB {
   }
 
   BigInteger fastB(Integer n) {
-    BigInteger a = BigInteger.ZERO, b = BigInteger.ONE;
-    while (n-- > 0) {
-      var next = a.add(b);
-      a = b;
-      b = next;
+    // Для следующего шага достаточно двух последних чисел.
+    BigInteger[] pair = {BigInteger.ZERO, BigInteger.ONE};
+    for (int i = 2; i <= n; i++) {
+      pair[i % 2] = pair[0].add(pair[1]);
     }
-    return a;
+    return pair[n % 2];
   }
 }
